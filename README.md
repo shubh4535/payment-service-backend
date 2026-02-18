@@ -46,7 +46,7 @@ sequenceDiagram
   Stripe-->>Backend: POST /webhook (payment_intent.succeeded)
   Backend->>Stripe: Verify signature (raw body)
   Backend->>DB: Update Order (status=SUCCESS)
-  
+
 ```
 
 ## Setup
@@ -107,5 +107,8 @@ stripe payment_intents confirm pi_xxx --payment-method pm_card_visa
 ```
 - Webhook will update the DB order status to SUCCESS.
 
+## Screenshots
 
+![alt text](screenshots/payment_response.png)
+![alt text](screenshots/stripe_dashboard_success.png)
 
